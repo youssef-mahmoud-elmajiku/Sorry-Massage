@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-amiri: 'Amiri', serif;
+    --font-cairo: 'Cairo', sans-serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-playfair: 'Playfair Display', serif;
+  }
+}
+
+body {
+  font-family: var(--font-cairo), system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #0c0409;
+  color: #fdf2f8;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(18, 6, 14, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: #db2777;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f43f5e;
+}
+
+/* Font helpers */
+.font-amiri {
+  font-family: 'Amiri', serif;
+}
+.font-cairo {
+  font-family: 'Cairo', sans-serif;
+}
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+/* 3D Book styling */
+.perspective-2000 {
+  perspective: 2000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Gold Metallic Text and Borders */
+.gold-text {
+  background: linear-gradient(135deg, #ffe599 0%, #d4af37 50%, #aa771c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-border {
+  border-image: linear-gradient(135deg, #ffe599, #d4af37, #996515, #f3e5ab) 1;
+}
+
+.gold-glow {
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35), 0 0 50px rgba(212, 175, 55, 0.15);
+}
+
+.rose-glow {
+  box-shadow: 0 0 35px rgba(225, 29, 72, 0.35), 0 0 70px rgba(225, 29, 72, 0.15);
+}
+
+/* Floating animation */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Pulse Glow */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Fingerprint Scanning Laser */
+@keyframes scanLaser {
+  0% {
+    top: 0%;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.2;
+  }
+}
+
+.animate-laser {
+  animation: scanLaser 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Leather texture pattern simulation */
+.leather-texture {
+  background-color: #2b0b18;
+  background-image: radial-gradient(#3a0e22 15%, transparent 16%), radial-gradient(#1e0611 15%, transparent 16%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Luxury parchment background */
+.parchment-texture {
+  background: radial-gradient(circle at 50% 50%, #2b111e 0%, #1f0b15 60%, #16060e 100%);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Petal Falling */
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg) translateX(50px);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  z-index: 10;
+  animation: petalFall linear infinite;
+}
